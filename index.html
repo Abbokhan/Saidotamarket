@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1f7a3f" />
+  <title>Said Ota Market</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+  <!-- ═══ Sarlavha ═══ -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__logo">🛍</span>
+      <div>
+        <h1 class="topbar__title">Said Ota Market</h1>
+        <p class="topbar__sub">🚚 Bepul yetkazib berish</p>
+      </div>
+    </div>
+    <button class="cart-btn" id="cartBtn" aria-label="Savatcha">
+      🛒<span class="cart-btn__count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- ═══ Qidiruv ═══ -->
+  <div class="searchbar">
+    <input type="search" id="searchInput" placeholder="🔍 Mahsulot qidirish..." autocomplete="off" />
+  </div>
+
+  <!-- ═══ Kategoriya tugmalari ═══ -->
+  <nav class="chips" id="categoryChips"></nav>
+
+  <!-- ═══ Mahsulotlar ═══ -->
+  <main class="content" id="catalog">
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <p>Yuklanmoqda...</p>
+    </div>
+  </main>
+
+  <!-- ═══ Pastdagi minimal buyurtma eslatmasi ═══ -->
+  <div class="notice" id="minNotice">
+    💰 Minimal buyurtma: <b>100 000 so'm</b> · 🚚 Yetkazish bepul
+  </div>
+
+  <!-- ═══ Savatcha oynasi ═══ -->
+  <div class="sheet" id="cartSheet" aria-hidden="true">
+    <div class="sheet__backdrop" data-close="cart"></div>
+    <div class="sheet__panel">
+      <div class="sheet__handle"></div>
+      <h2 class="sheet__title">🛒 Savatcha</h2>
+
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="sheet__footer">
+        <div class="row">
+          <span>Mahsulotlar</span>
+          <b id="cartSubtotal">0 so'm</b>
+        </div>
+        <div class="row">
+          <span>Yetkazib berish</span>
+          <b class="free">Bepul 🎉</b>
+        </div>
+        <div class="row row--total">
+          <span>Jami</span>
+          <b id="cartTotal">0 so'm</b>
+        </div>
+        <button class="btn btn--primary" id="checkoutBtn" disabled>Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Buyurtma formasi ═══ -->
+  <div class="sheet" id="formSheet" aria-hidden="true">
+    <div class="sheet__backdrop" data-close="form"></div>
+    <div class="sheet__panel">
+      <div class="sheet__handle"></div>
+      <h2 class="sheet__title">📝 Buyurtmani rasmiylashtirish</h2>
+
+      <form id="orderForm" class="form">
+        <label>Ism-familiya
+          <input type="text" name="customer_name" required placeholder="Said Karimov" />
+        </label>
+
+        <label>Telefon raqam
+          <input type="tel" name="phone" required placeholder="+998 90 123 45 67" />
+        </label>
+
+        <label>Yetkazib berish manzili
+          <textarea name="address" required rows="2" placeholder="Samarqand sh., Registon ko'chasi 12-uy"></textarea>
+        </label>
+
+        <label>Izoh (ixtiyoriy)
+          <textarea name="comment" rows="2" placeholder="Masalan: domofon kodi 1234"></textarea>
+        </label>
+
+        <fieldset class="pay">
+          <legend>To'lov usuli</legend>
+          <label class="radio">
+            <input type="radio" name="payment" value="cash" checked />
+            <span>💵 Naqd — yetkazganda to'lash</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="payment" value="click" />
+            <span>💳 Click</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="payment" value="payme" />
+            <span>💳 Payme</span>
+          </label>
+        </fieldset>
+
+        <div class="row row--total">
+          <span>Jami</span>
+          <b id="formTotal">0 so'm</b>
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="submitOrder">Buyurtmani yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══ Toast ═══ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
